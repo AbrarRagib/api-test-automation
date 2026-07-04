@@ -1,0 +1,52 @@
+name: API Tests (Newman)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * *"   # nightly regression at 02:00 UTC
+  workflow_dispatch:        # allow manual runs from the Actions tab
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Newman + HTML reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run API test suite
+        run: |
+          mkdir -p newman-reports
+          newman run postman/Restful-Booker-API-Tests.postman_collection.json \
+            -e postman/environments/qa.postman_environment.json \
+            --reporters cli,htmlextra,junit \
+            --reporter-htmlextra-export newman-reports/report.html \
+            --reporter-junit-export newman-reports/junit.xml \
+            --delay-request 300 \
+            --timeout-request 15000
+
+      - name: Publish JUnit results as a check
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: API Test Results
+          path: newman-reports/junit.xml
+          reporter: java-junit
+
+      - name: Upload HTML report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-html-report
+          path: newman-reports/report.html
