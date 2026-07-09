@@ -6,8 +6,7 @@
 
 Automated API test suite for the public **Restful-Booker** hotel booking API, built to demonstrate professional SQA practices end-to-end: test planning, test case design, negative & security testing, contract (schema) validation, request chaining, data-driven execution, CI integration, and defect reporting.
 
-> **Author:** *Your Name* — SQA Engineer · [LinkedIn](#) · [Email](#)
-
+> **Author:** *Abrar Ragib* — SQA Engineer · [LinkedIn](https://www.linkedin.com/in/abrar-ragib/) · [Email](mailto:arsragib@gmail.com)
 ---
 
 ## 🔎 What this project demonstrates
