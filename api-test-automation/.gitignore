@@ -1,5 +1,0 @@
-node_modules/
-newman-reports/*.html
-newman-reports/*.xml
-.DS_Store
-*.log

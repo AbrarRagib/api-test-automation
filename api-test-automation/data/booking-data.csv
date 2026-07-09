@@ -1,6 +1,0 @@
-firstname,lastname,totalprice,depositpaid,checkin,checkout,additionalneeds
-Ayesha,Khan,250,true,2026-08-01,2026-08-05,Breakfast
-Rahim,Ahmed,1,true,2026-08-10,2026-08-11,None
-Nusrat,Islam,9999,false,2026-12-24,2027-01-02,Late checkout
-Tanvir,Chowdhury,500,true,2026-09-15,2026-09-20,Airport pickup
-Farhana,Hossain,120,false,2026-10-01,2026-10-03,Extra pillow
